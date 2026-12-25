@@ -1,0 +1,19 @@
+የይዘት እና የመረጃ ጥያቄ (Content & Info Request Template)
+*አንባቢዎች ወደፊት በድህረ-ገጽህ ላይ ምን አይነት መረጃዎችን ማየት እንደሚፈልጉ ለመጠየቅ ይጠቅማል።*
+
+- ርዕስ (Title): ምን እንድናቀርብልዎ ይፈልጋሉ? (What would you like to see next?)
+- ጥያቄ 1 (ብዙ መምረጫ / Checkboxes): የትኞቹ ርዕሶች የበለጠ ትኩረትዎን ይስባሉ?
+  - የስራ እና የስኮላርሺፕ እድሎች (Jobs & Scholarships)
+  - የቴክኖሎጂ እና የዲጂታል ትምህርት (Tech & Digital Skills)
+  - የማህበረሰብ ታሪኮች እና ዜናዎች (Community Stories & News)
+  - ሌላ (Other)
+- ጥያቄ 2 (ክፍት ሳጥን / Text Area): በዝርዝር እንዲብራራልዎ የሚፈልጉት ርዕስ ካለ ይጻፉ...
+- ቁልፍ (Button): ጥያቄ ላክ (Submit Request)
+
+ከእነዚህ ቴምፕሌቶች ውስጥ አንዱን ወደ ተግባር እንድንቀይረው የትኛውን ትመርጣለህ?
+
+- የመረጥከውን ቴምፕሌት ሙሉ የHTML, CSS እና JavaScript ኮድ ልጻፍልህ
+- ኮዱን በአማርኛ እና በእንግሊዝኛ ቋንቋ መቀያየሪያ (Language Switcher) አድርጌ ላዘጋጅልህ
+- የተላኩ አስተያየቶችን በነጻ ወደ ኢሜይልህ የሚልክ (Formspree) አሰራር አብሬ ላካትትልህ
+
+Try without personalization

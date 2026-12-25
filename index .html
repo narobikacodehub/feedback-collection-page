@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>የይዘት እና የመረጃ ጥያቄ | Detailed Content Request</title>
+  <style>
+    :root {
+      --primary: #1e6b52;
+      --primary-hover: #15523e;
+      --primary-light: #eef5f2;
+      --bg-color: #f3f5f4;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+
+    .container {
+      background-color: var(--card-bg);
+      max-width: 650px;
+      width: 100%;
+      padding: 36px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    .lang-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .lang-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+      line-height: 1.6;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .group-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+      color: #111827;
+    }
+
+    .helper-text {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: -6px;
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 24px 20px;
+      }
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary);
+      background-color: #f9fcfa;
+    }
+
+    .option-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    select, textarea, input[type="text"], input[type="email"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background-color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, textarea:focus, input:focus {
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .char-counter {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .error-msg {
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 30px 10px;
+    }
+
+    .success-icon {
+      font-size: 3.5rem;
+      margin-bottom: 14px;
+    }
+
+    .success-box h2 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
+    .success-box p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .reset-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 11px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .reset-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="formContainer">
+      <div class="header-top">
+        <h1 data-am="ምን እንድናቀርብልዎ ይፈልጋሉ?" data-en="What content would you like to see next?">ምን እንድናቀርብልዎ ይፈልጋሉ?</h1>
+        <button type="button" class="lang-btn" id="langToggle">English</button>
+      </div>
+      
+      <p class="subtitle" data-am="የድህረ-ገጻችንን ይዘት የበለጠ ጠቃሚ ለማድረግ የሚፈልጓቸውን ርዕሶች፣ የመረጃ አቀራረብ እና ዝርዝር ጥያቄዎች ከዚህ በታች ይሙሉ።" data-en="Help us make our platform more useful by sharing the topics, formats, and detailed information you need most.">
+        የድህረ-ገጻችንን ይዘት የበለጠ ጠቃሚ ለማድረግ የሚፈልጓቸውን ርዕሶች፣ የመረጃ አቀራረብ እና ዝርዝር ጥያቄዎች ከዚህ በታች ይሙሉ።
+      </p>
+
+      <form id="contentForm" action="https://formspree.io" method="POST">
+        
+        <div class="form-group">
+          <label class="group-label" data-am="1. የትኞቹ ርዕሶች የበለጠ ትኩረትዎን ይስባሉ? (ከአንድ በላይ መምረጥ ይቻላል)" data-en="1. Which topics interest you the most? (Select all that apply)">
+            1. የትኞቹ ርዕሶች የበለጠ ትኩረትዎን ይስባሉ? (ከአንድ በላይ መምረጥ ይቻላል)
+          </label>
+          <div class="grid-2">
+            <label class="option-item">
+              <input type="checkbox" name="topic" value="Charity & Community">
+              <span data-am="የበጎ አድራጎት እና ማህበረሰብ ድጋፍ" data-en="Charity & Community Support">የበጎ አድራጎት እና ማህበረሰብ ድጋፍ</span>
+            </label>
+            <label class="option-item">
+              <input type="checkbox" name="topic" value="Jobs & Scholarships">
+              <span data-am="የስራ እና የስኮላርሺፕ እድሎች" data-en="Jobs & Scholarships">የስራ እና የስኮላርሺፕ እድሎች</span>
+            </label>
+            <label class="option-item">
+              <input type="checkbox" name="topic" value="Tech & Digital Skills">
+              <span data-am="ቴክኖሎጂ እና ዲጂታል ትምህርት" data-en="Tech & Digital Skills">ቴክኖሎጂ እና ዲጂታል ትምህርት</span>
+            </label>
+            <label class="option-item">
+              <input type="checkbox" name="topic" value="Health & Awareness">
+              <span data-am="ጤና እና ማህበራዊ ግንዛቤ" data-en="Health & Social Awareness">ጤና እና ማህበራዊ ግንዛቤ</span>
+            </label>
+            <label class="option-item">
+              <input type="checkbox" name="topic" value="Stories & Interviews">
+              <span data-am="አነቃቂ ታሪኮች እና ቃለ-መጠይቆች" data-en="Inspiring Stories & Interviews">አነቃቂ ታሪኮች እና ቃለ-መጠይቆች</span>
+            </label>
+            <label class="option-item">
+              <input type="checkbox" name="topic" value="Other">
+              <span data-am="ሌላ ልዩ ርዕስ" data-en="Other Specific Topic">ሌላ ልዩ ርዕስ</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid-2 form-group">
+          <div>
+            <label class="group-label" for="format" data-am="2. መረጃው በምን መልኩ ይቅረብ?" data-en="2. Preferred Content Format">
+              2. መረጃው በምን መልኩ ይቅረብ?
+            </label>
+            <select id="format" name="format">
+              <option value="Article" data-am="ዝርዝር ጽሑፍ (Blog / Article)" data-en="Detailed Article / Blog">ዝርዝር ጽሑፍ (Blog / Article)</option>
+              <option value="Video" data-am="አጭር ቪዲዮ (Video Guide)" data-en="Short Video Guide">አጭር ቪዲዮ (Video Guide)</option>
+              <option value="PDF" data-am="የሚወርድ መመሪያ (PDF Guide)" data-en="Downloadable PDF Guide">የሚወርድ መመሪያ (PDF Guide)</option>
+              <option value="Any" data-am="ማንኛውም አቀራረብ ይሆናል" data-en="Any Format Works">ማንኛውም አቀራረብ ይሆናል</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="group-label" for="role" data-am="3. የእርስዎ ድርሻ (በፍላጎት)" data-en="3. Your Role (Optional)">
+              3. የእርስዎ ድርሻ (በፍላጎት)
+            </label>
+            <select id="role" name="role">
+              <option value="Visitor" data-am="ጠቅላላ ጎብኚ (Visitor)" data-en="General Visitor">ጠቅላላ ጎብኚ (Visitor)</option>
+              <option value="Student" data-am="ተማሪ (Student)" data-en="Student">ተማሪ (Student)</option>
+              <option value="Volunteer" data-am="በጎ ፈቃደኛ (Volunteer)" data-en="Volunteer / Supporter">በጎ ፈቃደኛ (Volunteer)</option>
+              <option value="Professional" data-am="ባለሙያ / ተመራማሪ" data-en="Professional / Researcher">ባለሙያ / ተመራማሪ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="group-label" data-am="4. ይህ መረጃ ምን ያህል አስቸኳይ ነው?" data-en="4. How urgent is this request?">
+            4. ይህ መረጃ ምን ያህል አስቸኳይ ነው?
+          </label>
+          <div class="grid-2">
+            <label class="option-item">
+              <input type="radio" name="priority" value="Normal" checked>
+              <span data-am="መደበኛ (በቀጣይ ዝግጅቶች ቢካተት)" data-en="Normal (For future updates)">መደበኛ (በቀጣይ ዝግጅቶች ቢካተት)</span>
+            </label>
+            <label class="option-item">
+              <input type="radio" name="priority" value="Urgent">
+              <span data-am="አስቸኳይ (በቅርቡ የሚያስፈልግ)" data-en="Urgent (Needed soon)">አስቸኳይ (በቅርቡ የሚያስፈልግ)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="group-label" for="details" data-am="5. ዝርዝር ጥያቄዎን ወይም ሃሳብዎን እዚህ ይጻፉ" data-en="5. Write your detailed request or suggestion">
+            5. ዝርዝር ጥያቄዎን ወይም ሃሳብዎን እዚህ ይጻፉ
+          </label>
+          <span class="helper-text" data-am="ምን አይነት መረጃ፣ ምሳሌ ወይም መፍትሄ እንደሚፈልጉ በግልጽ ይጥቀሱ።" data-en="Please specify what kind of information, examples, or guidance you are looking for.">
+            ምን አይነት መረጃ፣ ምሳሌ ወይም መፍትሄ እንደሚፈልጉ በግልጽ ይጥቀሱ።
+          </span>
+          <textarea id="details" name="details" maxlength="500" placeholder="ሃሳብዎን እዚህ ይጻፉ... / Write your details here..."></textarea>
+          <div class="char-counter"><span id="charCount">0</span> / 500</div>
+        </div>
+
+        <div class="grid-2 form-group">
+          <div>
+            <label class="group-label" for="userName" data-am="6. ስም (በፍላጎት / Optional)" data-en="6. Your Name (Optional)">
+              6. ስም (በፍላጎት / Optional)
+            </label>
+            <input type="text" id="userName" name="name" placeholder="ስምዎን ያስገቡ / Enter name">
+          </div>
+
+          <div>
+            <label class="group-label" for="contact" data-am="7. ኢሜይል ወይም ስልክ (በፍላጎት)" data-en="7. Email or Phone (Optional)">
+              7. ኢሜይል ወይም ስልክ (በፍላጎት)
+            </label>
+            <input type="text" id="contact" name="contact" placeholder="ምላሽ ከፈለጉ / For follow-up">
+          </div>
+        </div>
+
+        <p class="error-msg" id="errorMsg" data-am="⚠️ እባክዎ ቢያንስ አንድ ርዕስ ይምረጡ ወይም ዝርዝር ጥያቄዎን በሳጥኑ ውስጥ ይጻፉ።" data-en="⚠️ Please select at least one topic or write your detailed request.">
+          ⚠️ እባክዎ ቢያንስ አንድ ርዕስ ይምረጡ ወይም ዝርዝር ጥያቄዎን በሳጥኑ ውስጥ ይጻፉ።
+        </p>
+
+        <button type="submit" class="submit-btn" data-am="ዝርዝር ጥያቄውን ላክ" data-en="Submit Detailed Request">
+          ዝርዝር ጥያቄውን ላክ
+        </button>
+      </form>
+    </div>
+
+    <div class="success-box" id="successBox">
+      <div class="success-icon">🎉</div>
+      <h2 data-am="ጥያቄዎ በተሳካ ሁኔታ ተልኳል!" data-en="Request Sent Successfully!">ጥያቄዎ በተሳካ ሁኔታ ተልኳል!</h2>
+      <p data-am="ስለሰጡን ዝርዝር ሃሳብ ከልብ እናመሰግናለን። ቡድናችን ጥያቄዎን ተመልክቶ በቀጣይ ዝግጅቶቻችን ላይ ያካትተዋል።" data-en="Thank you for your detailed input. Our team will review your request and include it in our upcoming updates.">
+        ስለሰጡን ዝርዝር ሃሳብ ከልብ እናመሰግናለን። ቡድናችን ጥያቄዎን ተመልክቶ በቀጣይ ዝግጅቶቻችን ላይ ያካትተዋል።
+      </p>
+      <button type="button" class="reset-btn" id="resetBtn" data-am="ሌላ ተጨማሪ ጥያቄ ላክ" data-en="Send Another Request">
+        ሌላ ተጨማሪ ጥያቄ ላክ
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const langToggle = document.getElementById('langToggle');
+    const form = document.getElementById('contentForm');
+    const formContainer = document.getElementById('formContainer');
+    const successBox = document.getElementById('successBox');
+    const errorMsg = document.getElementById('errorMsg');
+    const resetBtn = document.getElementById('resetBtn');
+    const detailsInput = document.getElementById('details');
+    const charCount = document.getElementById('charCount');
+
+    let currentLang = 'am';
+
+    detailsInput.addEventListener('input', () => {
+      charCount.textContent = detailsInput.value.length;
+    });
+
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'am' ? 'en' : 'am';
+      langToggle.textContent = currentLang === 'am' ? 'English' : 'አማርኛ';
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll('[data-am]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const checkedTopics = document.querySelectorAll('input[name="topic"]:checked');
+      const detailsText = detailsInput.value.trim();
+
+      if (checkedTopics.length === 0 && detailsText === '') {
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      errorMsg.style.display = 'none';
+
+      const actionUrl = form.getAttribute('action');
+      if (actionUrl && !actionUrl.includes('YOUR_FORM_ID') && actionUrl !== 'https://formspree.io') {
+        try {
+          await fetch(actionUrl, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+        } catch (err) {
+          console.error('Submission error:', err);
+        }
+      }
+
+      formContainer.style.display = 'none';
+      successBox.style.display = 'block';
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      charCount.textContent = '0';
+      successBox.style.display = 'none';
+      formContainer.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
+
