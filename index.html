@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174f43">
+  <link rel="icon" href="data:,">
+  <title>የቴክኒክ ችግር ማሳወቂያ | Technical Bug Report</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="report-card" aria-labelledby="pageTitle">
+      <header class="card-header">
+        <div>
+          <p class="eyebrow" data-am="የቴክኒክ ድጋፍ" data-en="Technical Support">የቴክኒክ ድጋፍ</p>
+          <h1 id="pageTitle" data-am="የችግር ማሳወቂያ" data-en="Report a Problem">የችግር ማሳወቂያ</h1>
+        </div>
+        <button type="button" class="language-toggle" id="languageToggle" aria-label="Switch to English">
+          English
+        </button>
+      </header>
+
+      <p class="subtitle" data-am="እባክዎ ላዩ የተገኘውን ችግር በዝርዝር ይገልጹ። የሚሰጡት መረጃ ችግሩን በፍጥነት እንድንጠራጠር ይረዳናል።"
+         data-en="Please describe the issue you encountered. The details you provide help us diagnose and resolve it faster.">
+        እባክዎ ላዩ የተገኘውን ችግር በዝርዝር ይገልጹ። የሚሰጡት መረጃ ችግሩን በፍጥነት እንድንጠራጠር ይረዳናል።
+      </p>
+
+      <form id="bugReportForm" novalidate>
+        <div class="form-section">
+          <fieldset>
+            <legend data-am="የችግሩ አይነት" data-en="Issue Category">የችግሩ አይነት</legend>
+            <div class="choice-grid category-grid">
+              <label class="choice-card">
+                <input type="radio" name="category" value="link" required>
+                <span data-am="የማይከፍት ሊንክ" data-en="Broken Link">የማይከፍት ሊንክ</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="category" value="translation">
+                <span data-am="የትርጉም/ፊደል ስህተት" data-en="Translation / Text Error">የትርጉም/ፊደል ስህተት</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="category" value="media">
+                <span data-am="የፎቶ/ቪዲዮ ችግር" data-en="Photo / Video Issue">የፎቶ/ቪዲዮ ችግር</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="category" value="mobile">
+                <span data-am="የሞባይል እይታ መዛባት" data-en="Mobile Layout Issue">የሞባይል እይታ መዛባት</span>
+              </label>
+              <label class="choice-card category-wide">
+                <input type="radio" name="category" value="form">
+                <span data-am="የፎርም አለመስራት" data-en="Form Not Working">የፎርም አለመስራት</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-section">
+          <fieldset>
+            <legend data-am="የአሳሳቢነት ደረጃ" data-en="Severity Level">የአሳሳቢነት ደረጃ</legend>
+            <div class="choice-grid severity-grid">
+              <label class="severity-card severity-critical">
+                <input type="radio" name="severity" value="critical" required>
+                <span class="severity-dot"></span>
+                <span data-am="Critical — ድህረ-ገጹን ሙሉ በሙሉ ያቆማል" data-en="Critical — Stops the website completely">Critical — ድህረ-ገጹን ሙሉ በሙሉ ያቆማል</span>
+              </label>
+              <label class="severity-card severity-medium">
+                <input type="radio" name="severity" value="medium">
+                <span class="severity-dot"></span>
+                <span data-am="Medium — መካከለኛ ችግር" data-en="Medium — Moderate impact">Medium — መካከለኛ ችግር</span>
+              </label>
+              <label class="severity-card severity-low">
+                <input type="radio" name="severity" value="low">
+                <span class="severity-dot"></span>
+                <span data-am="Low — ቀላል ችግር" data-en="Low — Minor issue">Low — ቀላል ችግር</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-section">
+          <div class="field-grid">
+            <div class="field">
+              <label for="pageName" data-am="የገጹ ስም" data-en="Page Name">የገጹ ስም</label>
+              <input type="text" id="pageName" name="pageName" required
+                     data-placeholder-am="ለምሳሌ፦ የሙከራ ገጽ"
+                     data-placeholder-en="Example: Contact page"
+                     placeholder="ለምሳሌ፦ የሙከራ ገጽ">
+            </div>
+            <div class="field">
+              <label for="pageUrl" data-am="የገጹ ሊንክ" data-en="Page URL">የገጹ ሊንክ</label>
+              <input type="url" id="pageUrl" name="pageUrl" required
+                     data-placeholder-am="https://example.com/ገጽ"
+                     data-placeholder-en="https://example.com/page"
+                     placeholder="https://example.com/ገጽ">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="field-grid">
+            <div class="field">
+              <label for="device" data-am="መሳሪያ" data-en="Device">መሳሪያ</label>
+              <select id="device" name="device" required>
+                <option value="" data-am="መሳሪያ ይምረጡ" data-en="Select device">መሳሪያ ይምረጡ</option>
+                <option value="android" data-am="Android ስልክ" data-en="Android Phone">Android ስልክ</option>
+                <option value="iphone" data-am="iPhone" data-en="iPhone">iPhone</option>
+                <option value="desktop" data-am="ዴስክቶፕ/ላፕቶፕ" data-en="Desktop / Laptop">ዴስክቶፕ/ላፕቶፕ</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="browser" data-am="ብራውዘር" data-en="Browser">ብራውዘር</label>
+              <select id="browser" name="browser" required>
+                <option value="" data-am="ብራውዘር ይምረጡ" data-en="Select browser">ብራውዘር ይምረጡ</option>
+                <option value="chrome">Chrome</option>
+                <option value="safari">Safari</option>
+                <option value="edge">Edge</option>
+                <option value="firefox">Firefox</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="field">
+            <label for="steps" data-am="የችግሩ አፈጣጠር ደረጃዎች" data-en="Steps to Reproduce">የችግሩ አፈጣጠር ደረጃዎች</label>
+            <p class="field-help" data-am="ችግሩ እንዴት እንደተፈጠረ በቅደም ተከተል ይጻፉ።"
+               data-en="Describe what you did, in order, before the issue occurred.">
+              ችግሩ እንዴት እንደተፈጠረ በቅደም ተከተል ይጻፉ።
+            </p>
+            <textarea id="steps" name="steps" rows="7" required maxlength="2000"
+                      data-placeholder-am="1. ገጹን ክፈት...&#10;2. ተጠቃሚው...&#10;3. የተመለከተው ችግር..."
+                      data-placeholder-en="1. Open the page...&#10;2. Click...&#10;3. The issue observed..."
+                      placeholder="1. ገጹን ክፈት...&#10;2. ተጠቃሚው...&#10;3. የተመለከተው ችግር..."></textarea>
+            <div class="character-count"><span id="characterCount">0</span>/2000</div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="field">
+            <label for="screenshot" data-am="የምስል/ስክሪንሾት ማያያዣ" data-en="Screenshot Upload">የምስል/ስክሪንሾት ማያያዣ</label>
+            <label class="upload-area" for="screenshot" id="uploadArea">
+              <input type="file" id="screenshot" name="screenshot" accept="image/*,video/*">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <span class="upload-main" data-am="ፋይል ለመምረጥ ይጫኑ" data-en="Click to choose a file">ፋይል ለመምረጥ ይጫኑ</span>
+              <span class="upload-help" data-am="PNG፣ JPG ወይም MP4 (አማራጭ)" data-en="PNG, JPG or MP4 (optional)">PNG፣ JPG ወይም MP4 (አማራጭ)</span>
+              <span class="upload-name" id="uploadName"></span>
+            </label>
+          </div>
+        </div>
+
+        <p class="form-error" id="formError" role="alert"></p>
+        <button type="submit" class="submit-button" data-am="ሪፖርት ላክ" data-en="Submit Report">ሪፖርት ላክ</button>
+      </form>
+
+      <div class="success-panel" id="successPanel" hidden>
+        <div class="success-mark" aria-hidden="true">✓</div>
+        <h2 data-am="ሪፖርትዎ ተልኳል!" data-en="Report Submitted!">ሪፖርትዎ ተልኳል!</h2>
+        <p data-am="ለምክንያታዊ ግብረመልስዎ እናመሰግናለን። ቡድናችን ይህን ችግር ሲመረምር ይቆዩ።"
+           data-en="Thank you for the detailed feedback. Our team will review the issue.">
+          ለምክንያታዊ ግብረመልስዎ እናመሰግናለን። ቡድናችን ይህን ችግር ሲመረምር ይቆዩ።
+        </p>
+        <button type="button" class="reset-button" id="resetButton"
+                data-am="ሌላ ሪፖርት ላክ" data-en="Submit Another Report">ሌላ ሪፖርት ላክ</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
